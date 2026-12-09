@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>বিশ্বাসের বিবর্তন | The Evolution of Trust</title>
+<style>
+  :root {
+    --bg: #FAFAFA;
+    --surface: #FFFFFF;
+    --ink: #0F172A;
+    --stroke: #18181B;
+    --muted: #475569;
+    --border: #E2E8F0;
+    --yellow: #FBBF24;
+    --emerald: #059669;
+    --red: #DC2626;
+    --amber: #D97706;
+    --blue: #2563EB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans Bengali', 'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-variant-numeric: tabular-nums; }
+  header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--ink);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+  }
+  .brand { font-size: 1.15rem; font-weight: 800; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+  .brand-dot { width: 13px; height: 13px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--ink); display: inline-block; }
+  nav { display: flex; gap: 10px; flex-wrap: wrap; }
+  .nav-btn {
+    background: none; border: none; color: var(--muted); font-size: 0.88rem; font-weight: 700;
+    cursor: pointer; padding: 5px 10px; border-radius: 8px; white-space: nowrap;
+  }
+  .nav-btn:hover { background: #F1F5F9; color: var(--ink); }
+  .nav-btn.active { background: var(--ink); color: #FFFFFF; }
+  .lang-switch {
+    display: inline-flex; background: #F1F5F9; padding: 3px; border-radius: 10px; border: 2px solid var(--ink);
+  }
+  .lang-btn {
+    border: none; background: transparent; padding: 5px 11px; font-size: 0.78rem; font-weight: 700;
+    border-radius: 7px; cursor: pointer; color: var(--muted);
+  }
+  .lang-btn.active { background: var(--yellow); color: var(--ink); }
+  .toolbar {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 9px 0; font-size: 0.85rem;
+  }
+  .toolbar-inner {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .stats { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; color: var(--muted); font-weight: 600; }
+  .stats strong { color: var(--ink); }
+  .dots { display: inline-flex; align-items: center; gap: 6px; }
+  .dot {
+    height: 11px; width: 11px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; cursor: pointer; transition: all 0.15s;
+  }
+  .dot.active { width: 26px; background: var(--yellow); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
+    border: 2px solid var(--ink); border-bottom-width: 4px; background: var(--surface); color: var(--ink); cursor: pointer;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .btn:hover { background: #F8FAFC; }
+  .btn:active { transform: translateY(2px); }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:hover { background: #1E293B; }
+  .btn-yellow { background: var(--yellow); color: var(--ink); }
+  .btn-yellow:hover { background: #FCD34D; }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-blue:hover { background: #1D4ED8; }
+  .btn-green { background: var(--emerald); color: #fff; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-red:hover { background: #B91C1C; }
+  main { flex: 1; padding: 26px 0 42px; }
+  .grid-2 { display: grid; grid-template-columns: 5fr 7fr; gap: 22px; align-items: start; }
+  .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 2px solid var(--ink); border-radius: 16px; padding: 22px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .char-box {
+    background: var(--surface); border: 2px solid var(--ink); border-radius: 16px; overflow: hidden;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .char-stage {
+    background: var(--bg); height: 235px; position: relative; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 12px;
+  }
+  .char-headbar {
+    width: 100%; display: flex; justify-content: space-between; align-items: baseline; padding: 10px 14px;
+    border-bottom: 2px solid var(--ink); background: #fff;
+  }
+  .char-cue { padding: 9px 14px; background: #FFFBEB; border-top: 2px solid var(--ink); font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+  .char-talk { padding: 12px 14px; border-top: 2px solid var(--border); font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+  .subtabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 9px; margin-bottom: 20px; }
+  .subtab {
+    text-align: left; padding: 10px 12px; border-radius: 11px; border: 2px solid var(--ink);
+    background: #fff; cursor: pointer; font-size: 0.8rem; font-weight: 700; color: var(--muted);
+  }
+  .subtab.active { background: var(--ink); color: #fff; box-shadow: 3px 3px 0 var(--yellow); }
+  .subtab.done { background: #ECFDF5; color: #065F46; }
+  .subtab.active.done { background: var(--ink); color: #fff; }
+  .choice-card {
+    text-align: left; padding: 14px; border-radius: 12px; border: 2px solid var(--ink); border-bottom-width: 4px;
+    background: #fff; cursor: pointer; transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .choice-card:hover { background: #FFFBEB; }
+  .choice-card:active { transform: translateY(2px); }
+  .bar-bg { width: 100%; height: 12px; background: #F1F5F9; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; transition: width 0.35s ease; }
+  input[type=range] { width: 100%; accent-color: var(--ink); cursor: pointer; }
+  .machine-stage {
+    display: grid; grid-template-columns: 1fr 180px 1fr; align-items: center; gap: 12px;
+    background: var(--bg); border: 2px solid var(--border); border-radius: 12px; padding: 12px;
+  }
+  @media (max-width: 640px) { .machine-stage { grid-template-columns: 1fr; text-align: center; } }
+  .matrix-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 460px; margin: 14px auto 0; font-size: 0.76rem; }
+  .matrix-cell { padding: 8px; border-radius: 9px; border: 2px solid var(--border); background: #F8FAFC; text-align: center; }
+  .matrix-cell.hit { border-color: var(--ink); font-weight: 800; }
+  .round-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .round-cell {
+    border: 2px solid var(--ink); border-radius: 10px; padding: 8px 4px; text-align: center; font-size: 0.74rem; background: #fff;
+  }
+  .eco-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 2px solid var(--ink); background: #F1F5F9; }
+  .eco-tab { border: none; background: transparent; padding: 11px 6px; font-size: 0.78rem; font-weight: 800; color: var(--muted); cursor: pointer; }
+  .eco-tab.active { background: #fff; color: var(--ink); }
+  .hero-cast { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  @media (max-width: 700px) { .hero-cast { grid-template-columns: repeat(2, 1fr); } }
+  .cast-tile {
+    border: 2px solid var(--border); background: #fff; border-radius: 12px; padding: 8px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; transition: all 0.14s ease;
+  }
+  .cast-tile.selected { border-color: var(--ink); box-shadow: 3px 3px 0 var(--yellow); transform: translateY(-2px); }
+  @keyframes breathe { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-2px)} }
+  @keyframes wiggle { 0%,100%{transform:translate(0,0)} 50%{transform:translate(3px,-3px)} }
+  .anim-breathe { animation: breathe 4s ease-in-out infinite; }
+  .anim-wiggle { animation: wiggle 0.9s ease-in-out infinite; }
+  footer { background: var(--surface); border-top: 2px solid var(--ink); padding: 14px 0; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <div class="brand" id="brandBtn"><span class="brand-dot"></span><span id="brandTitle">বিশ্বাসের বিবর্তন</span></div>
+    <nav id="mainNav"></nav>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn active" id="btnBn">বাংলা</button>
+        <button class="lang-btn" id="btnEn">English</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap toolbar-inner">
+    <div class="stats" id="statsBar"></div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn" id="muteBtn" style="padding:5px 11px;font-size:0.78rem;"></button>
+      <button class="btn" id="resetBtn" style="padding:5px 11px;font-size:0.78rem;"></button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="appRoot"></main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+    <span id="footerTxt"></span>
+    <span id="footerSub"></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // In-memory state only (zero localStorage, zero external CDNs)
+  const state = {
+    lang: 'bn',
+    section: 'home',
+    psychTab: 'loss',
+    bizTab: 'sub',
+    ecoTab: 'pop',
+    muted: false,
+    capital: 50000,
+    reputation: 62,
+    heroIdx: 0,
+    completedPsych: new Set(),
+    completedBiz: new Set(),
+    scores: { loss: 50, sunk: 50, bias: 50, herd: 50, anchor: 50, reciprocity: 50 },
+    previewCue: 'scratch_head',
+    loss: { step: 1, r1: null, r2: null, riskAlloc: 40, delta: 0 },
+    sunk: { month: 1, sunk: 50000, added: 0, done: null },
+    bias: { hunch: null, opened: [], cue: 'calm', final: null },
+    herd: { ratio: 34, audited: false, decision: null },
+    anchor: { offer: 85000, phase: 'neg', agreed: null, frame: null },
+    ipd: { oppIdx: 0, hist: [], pTot: 0, oTot: 0, grudge: false, revealing: false, finished: false, allDone: false, body: 'calm', msgKey: 'start', lastMove: null, coop: 0, rounds: 0, net: 0 },
+    sub: { q: 1, price: 500, quality: 4500, easyCancel: true, subs: 120, churn: 6, profit: 0, done: false, body: 'calm', msgKey: 'start' },
+    freemium: { q: 1, freePct: 60, proPrice: 800, aggressive: false, users: 800, conv: 4.5, profit: 0, done: false, body: 'calm', msgKey: 'start' },
+    margin: { q: 1, strat: 'exclusive', qual: 75, profit: 0, trust: 70, done: false, body: 'confident', msgKey: 'start' },
+    war: { q: 1, myP: 0, rivalP: 0, mult: 1.0, lastMove: null, hist: [], done: false, body: 'calm', msgKey: 'start' },
+    eco: { noise: 5, rounds: 7, coopPay: 3, cheatPay: 5, mem: 50, gen: 0, running: false, timer: null, agents: [], hist: [] }
+  };
+
+  let audioCtx = null;
+  function tone(freqs, type, dur, vol) {
+    if (state.muted) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f, now + idx * 0.055);
+        g.gain.setValueAtTime(vol, now + idx * 0.055);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + dur);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(now + idx * 0.055); osc.stop(now + idx * 0.055 + dur + 0.02);
+      });
+    } catch(e) {}
+  }
+  const sfx = {
+    click: () => tone([480], 'sine', 0.05, 0.05),
+    win: () => tone([523, 659, 784], 'triangle', 0.22, 0.07),
+    bad: () => tone([190, 130], 'sawtooth', 0.22, 0.06),
+    warn: () => tone([420, 392], 'sine', 0.16, 0.05)
+  };
+
+  function money(n) {
+    const sign = n < 0 ? '-' : '';
+    const v = Math.abs(Math.round(n));
+    return state.lang === 'bn' ? `${sign}৳${v.toLocaleString('en-IN')}` : `${sign}$${v.toLocaleString('en-US')}`;
+  }
+  function t(bn, en) { return state.lang === 'bn' ? bn : en; }
+
+  const CUES = {
+    calm: { bn: 'শান্ত শ্বাস-প্রশ্বাস ও স্থির দৃষ্টি।', en: 'Calm posture & steady gaze.' },
+    confident: { bn: 'সোজা কাঁধ ও আত্মবিশ্বাসী ভঙ্গি!', en: 'Upright stance & direct eyes!' },
+    scratch_head: { bn: 'মাথা চুলকাচ্ছেন — ভেতরে দ্বিধা বা চাপ।', en: 'Scratching head — feeling pressure.' },
+    rub_hands: { bn: 'হাত কচলাচ্ছেন — গোপন বা বাড়তি লাভের লোভ!', en: 'Rubbing hands — scheming for extra gain!' },
+    fidget_fingers: { bn: 'আঙুল মোচড়াচ্ছেন — লোকসানের ভয়ে অস্থির।', en: 'Fidgeting fingers — nervous about losing.' },
+    avert_eyes: { bn: 'চোখ সরিয়ে নিচ্ছেন — কিছু একটা আড়াল করছেন!', en: 'Averting eyes — hiding something!' },
+    furrow_brow: { bn: 'ভ্রু কুঁচকে শক্ত হয়ে আছেন — সন্দেহ ও সতর্কতা।', en: 'Furrowed brows — guarded skepticism.' },
+    warm_smile: { bn: 'উষ্ণ হাসি ও খোলা হাত — আন্তরিক সহযোগিতা!', en: 'Warm smile — genuine cooperation!' },
+    shocked: { bn: 'চোখ ছানাবড়া — অপ্রত্যাশিত চালে চমকে গেছেন!', en: 'Wide-eyed shock — caught off guard!' },
+    guarded: { bn: 'হাত গুটিয়ে শক্ত হয়ে আছেন — প্রতিরক্ষামূলক অবস্থান।', en: 'Arms crossed — defensive lockdown.' }
+  };
+
+  const CHARS = {
+    player: { bn: 'আপনি', en: 'YOU', roleBn: 'খেলোয়াড়', roleEn: 'Player', color: '#F8FAFC', prop: 'none' },
+    tarek: { bn: 'তারেক সাহেব', en: 'Tarek', roleBn: 'পাইকারি ব্যবসায়ী', roleEn: 'Merchant', color: '#FDE68A', prop: 'glasses' },
+    nadia: { bn: 'নাদিয়া', en: 'Nadia', roleBn: 'সহ-প্রতিষ্ঠাতা', roleEn: 'Co-Founder', color: '#A7F3D0', prop: 'bow' },
+    karim: { bn: 'করিম ভাই', en: 'Karim', roleBn: 'সরবরাহকারী', roleEn: 'Supplier', color: '#CBD5E1', prop: 'cap' },
+    rahman: { bn: 'ড. রহমান', en: 'Dr. Rahman', roleBn: 'বাজার বিশ্লেষক', roleEn: 'Analyst', color: '#BFDBFE', prop: 'glasses' },
+    rashed: { bn: 'রাশেদ চৌধুরী', en: 'Rashed', roleBn: 'ডিল ব্রোকার', roleEn: 'Broker', color: '#E2E8F0', prop: 'crown' },
+    ayan: { bn: 'কপি-ক্যাট · আয়ান', en: 'Copycat · Ayan', roleBn: 'আপনার শেষ চাল নকল করে', roleEn: 'Mirrors last move', color: '#60A5FA', prop: 'cat_ears' },
+    mira: { bn: 'সহজ-সরল · মীরা', en: 'Copykitten · Mira', roleBn: 'সহজ-সরল ও ক্ষমাশীল', roleEn: 'Simple & Forgiving', color: '#F472B6', prop: 'halo' },
+    sabbir: { bn: 'প্রতারক · সাব্বির', en: 'Cheater · Sabbir', roleBn: 'সুযোগ পেলেই ঠকায়', roleEn: 'Always Cheats', color: '#475569', prop: 'cap' },
+    raihan: { bn: 'অভিমানী · রায়হান', en: 'Grudger · Raihan', roleBn: 'একবার ঠকলে আজীবন শত্রু', roleEn: 'Holds permanent grudge', color: '#FBBF24', prop: 'horns' },
+    tania: { bn: 'ডিটেকটিভ · তানিয়া', en: 'Detective · Tania', roleBn: 'পরীক্ষা করে ও মানিয়ে নেয়', roleEn: 'Probes C-D-C-C', color: '#2DD4BF', prop: 'detective' },
+    hasan: { bn: 'হাসান', en: 'Hasan', roleBn: 'ফ্রি ব্যবহারকারী', roleEn: 'Freemium User', color: '#93C5FD', prop: 'none' },
+    farhana: { bn: 'ফারহানা', en: 'Farhana', roleBn: 'প্রিমিয়াম ক্রেতা', roleEn: 'Luxury Buyer', color: '#DDD6FE', prop: 'crown' },
+    bikram: { bn: 'বিক্রম সেন', en: 'Bikram', roleBn: 'প্রতিদ্বন্দ্বী ব্যবসা', roleEn: 'Market Rival', color: '#FCA5A5', prop: 'glasses' }
+  };
+
+  function peepSvg(id, body, facing, maxW) {
+    const c = CHARS[id];
+    const ex = body === 'avert_eyes' ? 4.5 : facing === 'right' ? 2 : -2;
+    const ey = body === 'avert_eyes' ? 2 : 0;
+    const browL = (body==='furrow_brow'||body==='guarded') ? 'M68 82 L84 87' : body==='shocked' ? 'M68 74 Q76 68 84 74' : 'M68 79 Q76 76 84 79';
+    const browR = (body==='furrow_brow'||body==='guarded') ? 'M116 87 L132 82' : body==='shocked' ? 'M116 74 Q124 68 132 74' : 'M116 79 Q124 76 132 79';
+    const mouth = (body==='warm_smile'||body==='confident') ? '<path d="M84 114 Q100 128 116 114" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linecap="round"/>'
+      : body==='shocked' ? '<ellipse cx="100" cy="117" rx="7" ry="9" fill="#18181B"/>'
+      : (body==='furrow_brow'||body==='guarded') ? '<path d="M86 120 Q100 113 114 120" fill="none" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>'
+      : '<path d="M88 116 Q100 120 112 116" fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round"/>';
+    let prop = '';
+    if (c.prop === 'cat_ears') prop = `<g stroke="#18181B" stroke-width="3.2" fill="${c.color}" stroke-linejoin="round"><polygon points="66,64 56,34 82,50"/><polygon points="134,64 144,34 118,50"/></g>`;
+    else if (c.prop === 'halo') prop = `<ellipse cx="100" cy="34" rx="26" ry="7" fill="none" stroke="#F59E0B" stroke-width="4"/>`;
+    else if (c.prop === 'horns') prop = `<g stroke="#18181B" stroke-width="3" fill="#EF4444"><path d="M72 56 Q56 38 66 28 Q76 40 82 50 Z"/><path d="M128 56 Q144 38 134 28 Q124 40 118 50 Z"/></g>`;
+    else if (c.prop === 'cap') prop = `<g stroke="#18181B" stroke-width="3"><path d="M64 60 C68 38 132 38 136 60 Z" fill="#1E293B"/><path d="M62 60 L152 62" stroke-linecap="round" stroke-width="5"/></g>`;
+    else if (c.prop === 'detective') prop = `<g stroke="#18181B" stroke-width="3"><ellipse cx="100" cy="56" rx="46" ry="8" fill="#D97706"/><path d="M74 55 L80 30 L120 30 L126 55 Z" fill="#F59E0B"/></g>`;
+    else if (c.prop === 'glasses') prop = `<g stroke="#18181B" stroke-width="2.8" fill="rgba(255,255,255,0.25)"><rect x="65" y="84" width="24" height="16" rx="4"/><rect x="111" y="84" width="24" height="16" rx="4"/><line x1="89" y1="92" x2="111" y2="92"/></g>`;
+    else if (c.prop === 'crown') prop = `<polygon points="74,52 80,30 92,42 100,26 108,42 120,30 126,52" fill="#FBBF24" stroke="#18181B" stroke-width="3" stroke-linejoin="round"/>`;
+    else if (c.prop === 'bow') prop = `<g fill="#F43F5E" stroke="#18181B" stroke-width="2.5"><polygon points="100,134 84,126 84,142"/><polygon points="100,134 116,126 116,142"/><circle cx="100" cy="134" r="4"/></g>`;
+
+    let arms = '';
+    if (body === 'scratch_head') arms = `<g class="anim-wiggle" stroke="#18181B" stroke-width="3" stroke-linecap="round"><path d="M140 150 C156 125 152 82 130 62" fill="none" stroke-width="5"/><circle cx="128" cy="60" r="7" fill="${c.color}"/></g>`;
+    else if (body === 'rub_hands') arms = `<g class="anim-wiggle" stroke="#18181B" stroke-width="3"><path d="M56 154 L86 146 M144 154 L114 146" stroke-width="5" stroke-linecap="round"/><ellipse cx="100" cy="146" rx="14" ry="8" fill="${c.color}"/></g>`;
+    else if (body === 'fidget_fingers') arms = `<g class="anim-wiggle" stroke="#18181B" stroke-width="2.8"><path d="M58 158 L88 154 M142 158 L112 154" stroke-width="4.5" stroke-linecap="round"/><circle cx="100" cy="154" r="6" fill="${c.color}"/></g>`;
+    else if (body === 'guarded') arms = `<path d="M62 146 Q100 156 138 146" fill="none" stroke="#18181B" stroke-width="6" stroke-linecap="round"/>`;
+    else if (body === 'warm_smile' || body === 'confident') arms = `<g stroke="#18181B" stroke-width="4.5" stroke-linecap="round"><path d="M56 152 Q38 138 40 122" fill="none"/><path d="M144 152 Q162 138 160 122" fill="none"/></g>`;
+
+    return `<svg viewBox="0 0 200 200" style="width:100%;max-width:${maxW||185}px;overflow:visible">
+      <g class="anim-breathe">
+        <ellipse cx="100" cy="186" rx="48" ry="8" fill="#0F172A" opacity="0.1"/>
+        <path d="M52 184 C52 135 56 125 65 118 C58 106 58 72 68 58 C78 44 122 44 132 58 C142 72 142 106 135 118 C144 125 148 135 148 184 Z" fill="${c.color}" stroke="#18181B" stroke-width="3.5" stroke-linejoin="round"/>
+        ${prop}
+        <circle cx="${77+ex}" cy="${92+ey}" r="5.5" fill="#18181B"/>
+        <circle cx="${123+ex}" cy="${92+ey}" r="5.5" fill="#18181B"/>
+        <circle cx="${79+ex}" cy="${90+ey}" r="1.8" fill="#fff"/>
+        <circle cx="${125+ex}" cy="${90+ey}" r="1.8" fill="#fff"/>
+        <path d="${browL}" fill="none" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>
+        <path d="${browR}" fill="none" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>
+        ${mouth}${arms}
+      </g>
+    </svg>`;
+  }
+
+  function renderCharacter(id, body, dialogue, tag) {
+    const c = CHARS[id];
+    return `
+      <div class="char-box">
+        <div class="char-headbar">
+          <div><div style="font-weight:800;font-size:1.05rem">${t(c.bn, c.en)}</div><div style="font-size:0.75rem;color:var(--muted);font-weight:600">${t(c.roleBn, c.roleEn)}</div></div>
+          ${tag ? `<span style="font-size:0.74rem;padding:2px 8px;border:1.5px solid var(--ink);border-radius:6px;background:#FEF3C7;font-weight:700">${tag}</span>` : ''}
+        </div>
+        <div class="char-stage">${peepSvg(id, body, 'left', 180)}</div>
+        <div class="char-cue"><strong>${t('বডি ল্যাঙ্গুয়েজ: ','Body Tell: ')}</strong>${CUES[body][state.lang]}</div>
+        ${dialogue ? `<div class="char-talk">“${dialogue}”</div>` : ''}
+      </div>
+    `;
+  }
+
+  function initEcoAgents() {
+    const strats = [
+      ...Array(5).fill('copycat'), ...Array(4).fill('copykitten'),
+      ...Array(5).fill('cheater'), ...Array(4).fill('cooperator'),
+      ...Array(3).fill('grudger'), ...Array(3).fill('detective')
+    ];
+    state.eco.agents = strats.map((s, i) => ({ id: i, strat: s, score: 0, rep: s === 'cheater' ? 30 : 75 }));
+    state.eco.gen = 0;
+    state.eco.hist = [countEco(state.eco.agents)];
+  }
+  function countEco(agents) {
+    const c = { copycat:0, copykitten:0, cheater:0, cooperator:0, grudger:0, detective:0 };
+    agents.forEach(a => c[a.strat]++);
+    return c;
+  }
+  initEcoAgents();
+
+  function ecoMove(s, r, opp, oppRep) {
+    if (r === 0 && state.eco.mem > 25 && oppRep < 42 && (s === 'copycat' || s === 'grudger')) return 'D';
+    if (s === 'cooperator') return 'C';
+    if (s === 'cheater') return 'D';
+    if (s === 'copycat') return r === 0 ? 'C' : opp[r - 1];
+    if (s === 'copykitten') return r < 2 ? 'C' : (opp[r - 1] === 'D' && opp[r - 2] === 'D' ? 'D' : 'C');
+    if (s === 'grudger') return opp.includes('D') ? 'D' : 'C';
+    const probe = ['C', 'D', 'C', 'C'];
+    if (r < 4) return probe[r];
+    return opp.slice(0, 4).includes('D') ? opp[r - 1] : 'D';
+  }
+  function stepEco() {
+    const pool = state.eco.agents.map(a => ({ ...a, score: 0 }));
+    for (let i = 0; i < pool.length; i++) {
+      for (let j = i + 1; j < pool.length; j++) {
+        const a = pool[i], b = pool[j], hA = [], hB = [];
+        for (let r = 0; r < state.eco.rounds; r++) {
+          let mA = ecoMove(a.strat, r, hB, b.rep);
+          let mB = ecoMove(b.strat, r, hA, a.rep);
+          if (Math.random() * 100 < state.eco.noise) mA = mA === 'C' ? 'D' : 'C';
+          if (Math.random() * 100 < state.eco.noise) mB = mB === 'C' ? 'D' : 'C';
+          hA.push(mA); hB.push(mB);
+          if (mA === 'C' && mB === 'C') { a.score += state.eco.coopPay; b.score += state.eco.coopPay; }
+          else if (mA === 'D' && mB === 'C') { a.score += state.eco.cheatPay; b.score -= 1; }
+          else if (mA === 'C' && mB === 'D') { a.score -= 1; b.score += state.eco.cheatPay; }
+        }
+      }
+    }
+    pool.sort((x, y) => x.score - y.score);
+    const k = 3;
+    const next = [...pool.slice(k), ...pool.slice(pool.length - k).map((w, idx) => ({ id: pool[idx].id, strat: w.strat, score: 0, rep: w.rep }))];
+    state.eco.agents = next;
+    state.eco.gen += 1;
+    state.eco.hist = [...state.eco.hist.slice(-19), countEco(next)];
+    render();
+  }
+
+  function render() {
+    document.getElementById('brandTitle').textContent = t('বিশ্বাসের বিবর্তন', 'The Evolution of Trust');
+    document.getElementById('btnBn').classList.toggle('active', state.lang === 'bn');
+    document.getElementById('btnEn').classList.toggle('active', state.lang === 'en');
+    document.getElementById('muteBtn').textContent = state.muted ? t('মিউট', 'Muted') : t('শব্দ চালু', 'SFX On');
+    document.getElementById('resetBtn').textContent = t('রিসেট', 'Reset');
+    document.getElementById('footerTxt').textContent = t('বিশ্বাসের বিবর্তন · গেম থিওরি ও মানব মনস্তত্ত্বের ইন্টার‌্যাক্টিভ গেম', 'The Evolution of Trust · Interactive Game Theory & Psychology');
+    document.getElementById('footerSub').textContent = t('সিঙ্গেল-ফাইল মোড · কোনো CDN বা localStorage ছাড়া', 'Single-File Standalone · Zero CDNs or localStorage');
+
+    const navItems = [
+      ['home', t('সূচনা', 'Intro')],
+      ['psych', t('সাইকোলজি ল্যাব', 'Psychology')],
+      ['biz', t('বিজনেস মডেল', 'Business')],
+      ['eco', t('ইকোসিস্টেম', 'Ecosystem')],
+      ['report', t('রিপোর্ট', 'Report')]
+    ];
+    document.getElementById('mainNav').innerHTML = navItems.map(([id, label]) =>
+      `<button class="nav-btn ${state.section === id ? 'active' : ''}" data-nav="${id}">${label}</button>`
+    ).join('');
+
+    document.getElementById('statsBar').innerHTML = `
+      <span>${t('মূলধন:', 'Capital:')} <strong class="mono" style="color:var(--emerald)">${money(state.capital)}</strong></span>
+      <span>·</span>
+      <span>${t('সুনাম:', 'Reputation:')} <strong class="mono">${state.reputation}/100</strong></span>
+      <span>·</span>
+      <span class="dots">${navItems.map(([id, l]) => `<button class="dot ${state.section===id?'active':''}" title="${l}" data-nav="${id}"></button>`).join('')}</span>
+    `;
+
+    const root = document.getElementById('appRoot');
+    if (state.section === 'home') root.innerHTML = renderHome();
+    else if (state.section === 'psych') root.innerHTML = renderPsych();
+    else if (state.section === 'biz') root.innerHTML = renderBiz();
+    else if (state.section === 'eco') root.innerHTML = renderEco();
+    else root.innerHTML = renderReport();
+
+    bindDynamicEvents();
+  }
+
+  function renderHome() {
+    const heroCast = [
+      ['ayan', 'calm', t('“আমি প্রথমে সহযোগিতা করি—তারপর আপনার শেষ চাল নকল করি!”', '“I start kind, then copy whatever you did last.”')],
+      ['mira', 'warm_smile', t('“একবার ভুল হলে ক্ষমা করি; দুবার ঠকালে তবেই পাল্টা দিই।”', '“I forgive one slip—only two cheats trigger payback.”')],
+      ['sabbir', 'rub_hands', t('“সুযোগ পেলেই কয়েন তুলে নেব!”', '“Why share when I can grab +5k every round?”')],
+      ['raihan', 'guarded', t('“একবার ধোঁকা দিলে আজীবন আর বিশ্বাস করি না।”', '“Cross me once, and I cheat forever.”')],
+      ['tania', 'furrow_brow', t('“আগে পরীক্ষা করি—প্রতিবাদ না করলে শোষণ শুরু!”', '“I test C-D-C-C; if you stay meek, I exploit you.”')]
+    ];
+    const sel = heroCast[state.heroIdx];
+    const cues = [
+      ['warm_smile', t('আন্তরিক হাসি', 'Warm Smile')],
+      ['scratch_head', t('মাথা চুলকানো', 'Scratch Head')],
+      ['rub_hands', t('হাত কচলানো', 'Rub Hands')],
+      ['avert_eyes', t('চোখ সরানো', 'Avert Eyes')],
+      ['fidget_fingers', t('আঙুল মোচড়ানো', 'Fidget')],
+      ['confident', t('আত্মবিশ্বাসী', 'Confident')]
+    ];
+    return `
+      <div class="card" style="margin-bottom:24px;box-shadow:6px 6px 0 var(--ink);padding:28px;">
+        <div style="text-align:center;max-width:740px;margin:0 auto 22px;">
+          <div style="font-size:0.76rem;font-weight:800;letter-spacing:0.08em;color:var(--muted);margin-bottom:8px;">${t('গেম থিওরি · মানব মনস্তত্ত্ব · বাস্তব ব্যবসা', 'GAME THEORY · PSYCHOLOGY · BUSINESS STRATEGY')}</div>
+          <h1 style="font-size:2.1rem;line-height:1.2;margin-bottom:12px;">${t('মানুষকে চিনুন, সিদ্ধান্ত নিন — দেখুন বিশ্বাস কীভাবে টিকে থাকে।', 'Read People, Make Tough Calls, and Watch Trust Evolve.')}</h1>
+          <p style="font-size:0.98rem;color:var(--muted);margin-bottom:18px;">${t('কপি-ক্যাট, সহজ-সরল, প্রতারক, অভিমানী ও ডিটেকটিভ চরিত্রের মুখোমুখি হোন। তাদের চোখের চাহনি ও হাতের নড়াচড়া দেখে সিদ্ধান্ত নিন।', 'Face Copycats, Forgivers, Cheaters, Grudgers, and Detectives across playable psychology & business duels.')}</p>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn btn-yellow" data-nav="psych" style="padding:12px 24px;font-size:0.98rem;">${t('খেলা শুরু করুন →', 'Play the Game →')}</button>
+            <button class="btn" data-nav="eco">${t('ইকোসিস্টেম স্যান্ডবক্স', 'Ecosystem Sandbox')}</button>
+          </div>
+        </div>
+        <div style="background:var(--bg);border:2px solid var(--ink);border-radius:14px;padding:14px;">
+          <div class="hero-cast">
+            ${heroCast.map(([id, cue], idx) => `<button class="cast-tile ${state.heroIdx===idx?'selected':''}" data-hero="${idx}">${peepSvg(id, cue, 'left', 110)}</button>`).join('')}
+          </div>
+          <div style="background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 14px;text-align:center;margin-top:12px;">
+            <div style="font-size:0.75rem;color:var(--muted);font-weight:700;">${t(CHARS[sel[0]].bn, CHARS[sel[0]].en)} · ${t(CHARS[sel[0]].roleBn, CHARS[sel[0]].roleEn)}</div>
+            <div style="font-weight:800;margin-top:3px;">${sel[2]}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-cards" style="margin-bottom:24px;">
+        <button class="choice-card" data-nav="psych"><strong>01 · ${t('৬টি সাইকোলজি চ্যালেঞ্জ', '6 Psychology Mechanics')}</strong><div style="font-size:0.8rem;color:var(--muted);margin-top:6px;">Loss Aversion, Sunk Cost, Bias, Herd, Anchoring & Trust Machine</div></button>
+        <button class="choice-card" data-nav="biz"><strong>02 · ${t('৪টি বিজনেস মডেল', '4 Business Models')}</strong><div style="font-size:0.8rem;color:var(--muted);margin-top:6px;">Subscription Churn, Freemium, Volume vs Exclusive, Price War</div></button>
+        <button class="choice-card" data-nav="eco"><strong>03 · ${t('২৪ এজেন্ট স্যান্ডবক্স', '24-Agent Sandbox')}</strong><div style="font-size:0.8rem;color:var(--muted);margin-top:6px;">${t('স্লাইডার বদলে দেখুন কোন কৌশল টিকে থাকে', 'Tune sliders & watch evolution')}</div></button>
+        <button class="choice-card" data-nav="report"><strong>04 · ${t('চূড়ান্ত রিপোর্ট', 'Final Report')}</strong><div style="font-size:0.8rem;color:var(--muted);margin-top:6px;">${t('আপনার খেলার ধরন অনুযায়ী মূল্যায়ন', 'Personalized psychology & business profile')}</div></button>
+      </div>
+
+      <div class="grid-2">
+        ${renderCharacter('ayan', state.previewCue, t('মুখের কথার চেয়ে হাত আর চোখের সূক্ষ্ম নড়াচড়া অনেক সময় সত্যি কথা বলে দেয়।', 'Words can lie, but hands and eye gaze reveal the truth just before a decision.'))}
+        <div class="card">
+          <div style="font-size:0.75rem;font-weight:800;color:var(--muted);margin-bottom:4px;">${t('জীবন্ত চরিত্র পর্যবেক্ষণ', 'LIVE BEHAVIORAL OBSERVATION')}</div>
+          <h2 style="margin-bottom:8px;">${t('কথার আড়ালে বডি ল্যাঙ্গুয়েজ পড়ে দেখুন', 'Read Micro-Expressions Beneath the Dialogue')}</h2>
+          <p style="font-size:0.9rem;color:var(--muted);margin-bottom:14px;">${t('যেকোনো ভঙ্গিতে ক্লিক করে দেখুন চরিত্র কীভাবে প্রতিক্রিয়া দেখায়:', 'Click any posture below to inspect how characters react:')}</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">
+            ${cues.map(([k, l]) => `<button class="btn ${state.previewCue===k?'btn-yellow':''}" data-cue="${k}" style="font-size:0.78rem;padding:8px 10px;">${l}</button>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderPsych() {
+    const tabs = [
+      ['loss', t('০১. ক্ষতির ভয়', '01. Loss Aversion')],
+      ['sunk', t('০২. ডুবন্ত মায়া', '02. Sunk Cost')],
+      ['bias', t('০৩. বিশ্বাসের ফাঁদ', '03. Confirmation Bias')],
+      ['herd', t('০৪. ভিড়ের চাপ', '04. Herd Mentality')],
+      ['anchor', t('০৫. অ্যাঙ্কর ফাঁদ', '05. Anchoring')],
+      ['ipd', t('০৬. বিশ্বাস মেশিন', '06. Trust Machine')]
+    ];
+    let body = '';
+    if (state.psychTab === 'loss') {
+      const L = state.loss;
+      const cue = L.step === 1 ? 'calm' : L.step === 2 ? 'fidget_fingers' : L.step === 3 ? (L.riskAlloc > 70 ? 'avert_eyes' : 'confident') : 'warm_smile';
+      const dlg = L.step === 1 ? t('নিশ্চিত ৩,০০০ নেবেন নাকি ৫০% ভাগ্যে ৮,০০০?', 'Take guaranteed +$3,000, or flip 50/50 for +$8,000?')
+        : L.step === 2 ? t('ধরুন ৮,০০০ অগ্রিম থেকে ৫,০০০ নিশ্চিত কাটবে, নাকি ৫০/৫০ বাজিতে সব হারানো বা সব বাঁচানোর ঝুঁকি নেবেন?', 'Lose $5,000 for sure from $8,000, or flip 50/50 to lose $8,000 or $0?')
+        : L.step === 3 ? t('স্লাইডারে আপনার ঝুঁকির অংশ ঠিক করুন।', 'Slide to set your risky investment share.')
+        : t('ক্ষতির ভয় লাভের আনন্দের চেয়ে দ্বিগুণ তীব্র!', 'Losses hurt twice as much as equivalent gains!');
+      body = `
+        <div class="grid-2">
+          ${renderCharacter('tarek', cue, dlg)}
+          <div class="card">
+            <h3 style="margin-bottom:10px;">${t('লাভের আশা বনাম ক্ষতির আতঙ্ক', 'Gain Frame vs. Loss Frame')} (${L.step}/4)</h3>
+            <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">${t('ফলাফল:', 'Delta:')} <strong class="mono">${money(L.delta)}</strong></p>
+            ${L.step === 1 ? `<div class="grid-cards"><button class="choice-card" id="l1s"><strong>${t('নিশ্চিত +৳৩,০০০', 'Sure +$3,000')}</strong></button><button class="choice-card" id="l1r"><strong>${t('৫০% +৳৮,০০০ · ৫০% ৳০', '50% +$8,000 · 50% $0')}</strong></button></div>` : ''}
+            ${L.step === 2 ? `<div class="grid-cards"><button class="choice-card" id="l2s"><strong>${t('নিশ্চিত ৳৫,০০০ ক্ষতি (বাকি ৳৩,০০০)', 'Sure -$5,000 loss (keep $3k)')}</strong></button><button class="choice-card" id="l2r"><strong>${t('৫০% ৳০ ক্ষতি · ৫০% পুরো ৳৮,০০০ ক্ষতি', '50% lose $0 · 50% lose $8,000')}</strong></button></div>` : ''}
+            ${L.step === 3 ? `<div style="margin-bottom:14px;"><div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:6px;"><span>${t('ঝুঁকি:', 'Risk:')} ${L.riskAlloc}%</span><strong class="mono">${money(L.riskAlloc*100)}</strong></div><input type="range" id="lRange" min="0" max="100" step="5" value="${L.riskAlloc}"/></div><button class="btn btn-yellow" id="l3go">${t('সিদ্ধান্ত নিশ্চিত করুন', 'Confirm Allocation')}</button>` : ''}
+            ${L.step === 4 ? `<p style="margin-bottom:14px;">${L.r1 === L.r2 ? t('আপনি উভয় ফ্রেমেই যুক্তিবাদী ছিলেন!', 'Consistent across both frames!') : t('ক্ষতির ফ্রেমে পড়তেই আপনার ঝুঁকি প্রবণতা বদলেছে।', 'Loss framing flipped your risk appetite!')}</p><button class="btn btn-primary" data-ptab="sunk">${t('পরবর্তী: ডুবন্ত মায়া →', 'Next: Sunk Cost →')}</button>` : ''}
+          </div>
+        </div>`;
+    } else if (state.psychTab === 'sunk') {
+      const S = state.sunk;
+      const viab = [42, 26, 14, 7][Math.min(S.month - 1, 3)];
+      const cue = S.done === 'pivot' ? 'warm_smile' : S.done === 'out' ? 'shocked' : S.month === 1 ? 'scratch_head' : S.month === 2 ? 'fidget_fingers' : 'avert_eyes';
+      body = `
+        <div class="grid-2">
+          ${renderCharacter('nadia', cue, S.done ? t('অতীতের খরচ আর ফিরে আসে না—ভবিষ্যতের সম্ভাবনাই আসল।', 'Past sunk money never returns; only future odds matter.') : t('আগের ৫০,০০০ টাকা তো আটকে আছে! আরও ১২,০০০ ঢাললে হয়তো ঘুরে দাঁড়াবে?', 'We already sank $50,000! Pour $12,000 more to try saving it?'))}
+          <div class="card">
+            <h3 style="margin-bottom:8px;">${t('ডুবন্ত বিনিয়োগ বনাম নতুন শুরু', 'Sunk Cost vs. Clean Pivot')}</h3>
+            <p class="mono" style="font-size:0.85rem;margin-bottom:10px;">${t('ডুবে যাওয়া খরচ:', 'Sunk:')} <strong style="color:var(--red)">${money(S.sunk)}</strong> · ${t('সম্ভাবনা:', 'Viability:')} <strong>${viab}%</strong></p>
+            <div class="bar-bg" style="margin-bottom:16px;"><div class="bar-fill" style="width:${viab}%;background:${viab>30?'var(--yellow)':'var(--red)'}"></div></div>
+            ${!S.done ? `<div class="grid-cards"><button class="choice-card" id="sMore" style="background:#FEF2F2;"><strong style="color:var(--red)">${t('আরও ৳১২,০০০ ঢালুন', 'Pour +$12,000 More')}</strong></button><button class="choice-card" id="sCut" style="background:#ECFDF5;"><strong style="color:var(--emerald)">${t('ক্ষতি মেনে বন্ধ করুন (+৳৯,০০০)', 'Cut Losses & Pivot (+$9k)')}</strong></button></div>`
+              : `<p style="margin-bottom:14px;">${S.done==='pivot'?t('সময়োপযোগী সিদ্ধান্তে নতুন সুযোগ ধরেছেন!', 'Smart pivot preserved your capital!'):t('আরও ৪৮,০০০ ঢেলেও প্রজেক্ট বাঁচেনি।', 'Poured $48k more and still failed.')}</p><button class="btn btn-primary" data-ptab="bias">${t('পরবর্তী: বিশ্বাসের ফাঁদ →', 'Next: Confirmation Bias →')}</button>`}
+          </div>
+        </div>`;
+    } else if (state.psychTab === 'bias') {
+      const B = state.bias;
+      const clues = [
+        ['c1', 'honest', t('বড় গ্রাহকের প্রশংসাপত্র', 'Client Testimonial'), t('২টি কারখানায় সময়মতো পণ্য দিয়েছেন।', 'Delivered on time to 2 clients.')],
+        ['c2', 'risky', t('গুদামের বকেয়া হিসাব', 'Unpaid Supplier Ledger'), t('৪৫ দিন পাওনা বকেয়া রেখেছেন!', '45 days overdue on 2 suppliers!')],
+        ['c3', 'honest', t('ঝকঝকে শো-রুম', 'Polished Showroom'), t('অফিস অত্যন্ত পরিপাটি।', 'Spotless office & polite staff.')],
+        ['c4', 'risky', t('নমুনা মান যাচাই', 'Quality Lab Check'), t('নমুনার মান শর্তের চেয়ে ১২% কম!', 'Sample quality 12% below spec!')],
+        ['c5', 'honest', t('বন্ধুর সুপারিশ', 'Friend Reference'), t('“করিম ভাই মানুষ ভালো।”', '“Karim is a nice guy.”')],
+        ['c6', 'risky', t('চুক্তির জরিমানা ধারা', 'Penalty Clause'), t('জরিমানা রাখতে রাজি হননি!', 'Refused late-penalty clause!')]
+      ];
+      body = `
+        <div class="grid-2">
+          ${renderCharacter('karim', B.final==='reject'?'shocked':B.final==='sign'?'rub_hands':B.cue, t('আমার নথিপত্র যাচাই করে দেখতে পারেন।', 'Inspect my records anytime.'))}
+          <div class="card">
+            <h3 style="margin-bottom:10px;">${t('নিজের অনুমান যাচাই বনাম সত্য', 'Confirmation Bias Investigation')}</h3>
+            ${!B.hunch ? `<p style="font-size:0.88rem;margin-bottom:12px;">${t('প্রাথমিক ধারণা বেছে নিন, তারপর ৬টির মধ্যে ৩টি ফাইল দেখুন:', 'Pick your gut hunch, then open 3 of 6 dossiers:')}</p><div class="grid-cards"><button class="choice-card" id="bH">${t('ধারণা: করিম ভাই বিশ্বস্ত', 'Hunch: Trustworthy')}</button><button class="choice-card" id="bR">${t('ধারণা: কোথাও গলদ আছে', 'Hunch: Suspicious')}</button></div>`
+            : !B.final ? `<p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">${t('খোলা হয়েছে:', 'Opened:')} ${B.opened.length}/3</p><div class="grid-cards">${clues.map(([id, sup, title, txt]) => {
+              const open = B.opened.includes(id);
+              return `<button class="choice-card" data-clue="${id}" style="${open ? `background:${sup==='risky'?'#FEF3C7':'#ECFDF5'}` : ''}"><strong>${title}</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">${open ? txt : t('ক্লিক করে ফাইল খুলুন', 'Click to inspect')}</div></button>`;
+            }).join('')}</div>${B.opened.length===3?`<div style="display:flex;gap:10px;margin-top:14px;"><button class="btn btn-yellow" id="bSign">${t('চুক্তি সই করুন', 'Sign Contract')}</button><button class="btn" id="bRej">${t('চুক্তি বাতিল করুন', 'Reject Deal')}</button></div>`:''}`
+            : `<p style="margin-bottom:14px;">${B.final==='reject'?t('বিপরীত তথ্য যাচাই করে ৳৮,০০০ ক্ষতি বাঁচিয়েছেন!', 'Checking opposing clues saved $8,000!'):t('শুধু অনুমানের পক্ষে প্রমাণ দেখায় লোকসান হয়েছে।', 'Confirming your bias hid the red flags.')}</p><button class="btn btn-primary" data-ptab="herd">${t('পরবর্তী: ভিড়ের চাপ →', 'Next: Herd Mentality →')}</button>`}
+          </div>
+        </div>`;
+    } else if (state.psychTab === 'herd') {
+      const H = state.herd;
+      body = `
+        <div class="grid-2">
+          ${renderCharacter('rahman', H.decision==='resist'?'confident':H.audited?'furrow_brow':'calm', H.audited ? t('অডিটে স্পষ্ট—এখানে কোনো আসল পণ্য নেই, শুধু পঞ্জি স্কিম!', 'Audit shows zero real revenue—pure Ponzi!') : t('সবাই ছুটছে মানেই কি পথটা নিরাপদ?', 'Does everyone rushing in mean it is safe?'))}
+          <div class="card">
+            <h3 style="margin-bottom:8px;">${t('হুজুগ বনাম বাস্তব অডিট', 'Herd Mentality vs. Verification')}</h3>
+            <p style="font-size:0.85rem;margin-bottom:10px;">${t('ভিড়ের অংশগ্রহণ:', 'Crowd Momentum:')} <strong class="mono">${H.ratio}%</strong></p>
+            <div class="bar-bg" style="margin-bottom:14px;"><div class="bar-fill" style="width:${H.ratio}%;background:var(--yellow)"></div></div>
+            <div style="padding:10px;background:var(--bg);border:2px solid var(--ink);border-radius:10px;margin-bottom:14px;font-size:0.82rem;">
+              ${H.audited ? `<strong style="color:var(--red)">${t('সতর্কতা: স্কিমে কোনো বৈধ আয় নেই!', 'Warning: No legitimate revenue stream!')}</strong>` : `<button class="btn btn-yellow" id="hAudit">${t('ফান্ডামেন্টাল অডিট করুন', 'Run Audit Check')}</button>`}
+            </div>
+            ${!H.decision ? `<div class="grid-cards"><button class="choice-card" id="hJoin" style="background:#FFFBEB;"><strong>${t('ভিড়ের সাথে যোগ দিন', 'Join the Crowd')}</strong></button><button class="choice-card" id="hRes" style="background:#ECFDF5;"><strong>${t('দূরে থাকুন (+৳৬,০০০)', 'Stay Independent (+$6k)')}</strong></button></div>`
+            : `<p style="margin-bottom:14px;">${H.decision==='resist'?t('হুজুগ এড়িয়ে নিরাপদ মুনাফা অর্জন করেছেন!', 'Independent thinking protected your capital!'):t('হুজুগের স্কিমটি ধসে পড়েছে!', 'The hype bubble burst!')}</p><button class="btn btn-primary" data-ptab="anchor">${t('পরবর্তী: অ্যাঙ্কর ফাঁদ →', 'Next: Anchoring →')}</button>`}
+          </div>
+        </div>`;
+    } else if (state.psychTab === 'anchor') {
+      const A = state.anchor;
+      const cue = A.phase==='done'?'confident':A.offer>=72000?'warm_smile':A.offer>=54000?'calm':A.offer>=43000?'scratch_head':A.offer>=38000?'fidget_fingers':'shocked';
+      const dlg = A.offer>=72000?t('১,২০,০০০ টাকার প্যাকেজ এই দামে আমি এখনই সই করব!', 'At that price against $120k, I will sign right now!')
+        : A.offer>=43000?t('উফ, একদম আসল খরচের কাছাকাছি চলে এলেন...', 'Whoa, right near my true cost floor...')
+        : t('অসম্ভব! এত কমে আমার পুঁজি উঠবে না!', 'Impossible! I lose money below that!');
+      body = `
+        <div class="grid-2">
+          ${renderCharacter('rashed', cue, dlg)}
+          <div class="card">
+            <h3 style="margin-bottom:10px;">${t('১,২০,০০০ অ্যাঙ্কর ভেঙে আসল দাম খুঁজুন', 'Break the $120k Anchor & Read Body Language')}</h3>
+            ${A.phase==='neg' ? `<p style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">${t('স্লাইডার সরিয়ে রাশেদের মুখ ও হাতের ভঙ্গি দেখুন:', 'Slide & watch Rashed’s reactions:')}</p><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>${t('প্রস্তাব:', 'Offer:')}</span><strong class="mono">${money(A.offer)}</strong></div><input type="range" id="aRange" min="32000" max="115000" step="1000" value="${A.offer}" style="margin-bottom:14px;"/><button class="btn btn-yellow" id="aLock">${t('প্রস্তাব চূড়ান্ত করুন', 'Lock Counter-Offer')}</button>`
+            : A.phase==='frame' ? `<p style="margin-bottom:12px;">${t('চুক্তির কোন শর্তটি নিরাপদ মনে হয়?', 'Which guarantee frame feels safer?')}</p><div class="grid-cards"><button class="choice-card" id="afA">${t('৯০% সফলতার নিশ্চয়তা', '90% Success Guarantee')}</button><button class="choice-card" id="afB">${t('মাত্র ১০% বিলম্বের ঝুঁকি', 'Only 10% Delay Risk')}</button></div>`
+            : `<p style="margin-bottom:14px;">${t('আসল সর্বনিম্ন সীমা ছিল ৳৪২,০০০; আপনি সমঝোতা করেছেন ', 'True floor was $42,000; you settled at ')}<strong class="mono">${money(A.agreed)}</strong>।</p><button class="btn btn-primary" data-ptab="ipd">${t('পরবর্তী: বিশ্বাস মেশিন →', 'Next: Trust Machine →')}</button>`}
+          </div>
+        </div>`;
+    } else {
+      const I = state.ipd;
+      const opps = ['ayan', 'mira', 'sabbir', 'raihan', 'tania'];
+      const oppId = opps[I.oppIdx];
+      const msgMap = {
+        start: t('প্রতি রাউন্ডে আমরা কয়েন দেব অথবা আটকে রাখব।', 'Put a coin in or hold back each round!'),
+        cc: t('দুজনেই সহযোগিতা করেছি! +৩,০০০ করে পেলাম!', 'Both cooperated! +3,000 each!'),
+        cd: t('আপনি দিলেন, আমি +৫,০০০ তুলে নিলাম!', 'You put a coin in; I took +5,000!'),
+        dc: t('ফাঁকি দিলেন? পরের বার হিসাব হবে!', 'You cheated? I will remember that!'),
+        dd: t('দুজনেই হাত গুটিয়েছি — শূন্য লাভ!', 'Both cheated — zero coins!'),
+        noise: t('ভুল বোঝাবুঝি! যান্ত্রিক ত্রুটিতে সহযোগিতা প্রতারণা হয়ে গেছে!', 'Miscommunication! Noise flipped your move!')
+      };
+      const cellKey = I.lastMove ? (I.lastMove.p + I.lastMove.o) : '';
+      const pBody = I.revealing ? 'fidget_fingers' : !I.lastMove ? 'calm' : cellKey==='CC'?'warm_smile':cellKey==='DC'?'rub_hands':cellKey==='CD'?'shocked':'guarded';
+      body = `
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;">
+            <div>
+              <div style="font-size:0.75rem;color:var(--muted);font-weight:700;">${t('দৃশ্য ০৬ · প্রতিপক্ষ', 'Scene 06 · Opponent')} ${I.oppIdx+1}/5 · ${t(CHARS[oppId].bn, CHARS[oppId].en)}</div>
+              <h3>${t('বিশ্বাসের কয়েন মেশিন ও ভুল বোঝাবুঝি', 'The Coin Machine & Miscommunication')}</h3>
+            </div>
+            <div style="font-size:0.76rem;padding:6px 10px;border:2px solid var(--ink);border-radius:8px;background:#FFFBEB;font-weight:700;">${CUES[I.body][state.lang]}</div>
+          </div>
+
+          <div style="text-align:center;font-weight:800;margin-bottom:12px;">“${msgMap[I.msgKey] || msgMap.start}”</div>
+
+          <div class="machine-stage">
+            <div style="text-align:center;">
+              ${peepSvg('player', pBody, 'right', 135)}
+              <div class="mono" style="font-weight:800;color:var(--blue);font-size:0.9rem;">${t('আপনি:', 'You:')} ${money(I.pTot)}</div>
+            </div>
+            <svg viewBox="0 0 180 140" style="width:100%;max-width:175px;margin:0 auto;">
+              <path d="M10 48 L48 48 M170 48 L132 48" stroke="#18181B" stroke-width="6" stroke-linecap="round"/>
+              <rect x="44" y="28" width="92" height="88" rx="12" fill="${I.lastMove && I.lastMove.n ? '#FEF3C7' : '#E2E8F0'}" stroke="#18181B" stroke-width="3.5"/>
+              <rect x="56" y="42" width="68" height="38" rx="6" fill="#18181B"/>
+              <text x="90" y="59" text-anchor="middle" font-size="9" font-weight="700" fill="#94A3B8">${I.revealing ? 'LOCKING...' : (I.lastMove && I.lastMove.n ? 'NOISE!' : 'TRUST')}</text>
+              <text x="90" y="73" text-anchor="middle" font-size="11" font-weight="800" fill="#FBBF24">${I.revealing ? '•••' : (I.lastMove ? `${I.lastMove.p==='C'?'✓':'✕'} · ${I.lastMove.o==='C'?'✓':'✕'}` : 'MACHINE')}</text>
+              <path d="M62 116 L50 132 M118 116 L130 132" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <div style="text-align:center;">
+              ${peepSvg(oppId, I.body, 'left', 135)}
+              <div class="mono" style="font-weight:800;font-size:0.9rem;">${t(CHARS[oppId].bn, CHARS[oppId].en)}: ${money(I.oTot)}</div>
+            </div>
+          </div>
+
+          <div class="matrix-2x2">
+            <div class="matrix-cell ${cellKey==='CC'?'hit':''}" style="${cellKey==='CC'?'background:#D1FAE5':''}"><div>${t('উভয়ে সহযোগিতা', 'Both Cooperate')}</div><div class="mono" style="color:var(--emerald)">+3k / +3k</div></div>
+            <div class="matrix-cell ${cellKey==='CD'?'hit':''}" style="${cellKey==='CD'?'background:#FEE2E2':''}"><div>${t('আপনি সহ · সে প্রতারণা', 'You C · They D')}</div><div class="mono" style="color:var(--red)">-1k / +5k</div></div>
+            <div class="matrix-cell ${cellKey==='DC'?'hit':''}" style="${cellKey==='DC'?'background:#FEF3C7':''}"><div>${t('আপনি প্রত · সে সহ', 'You D · They C')}</div><div class="mono" style="color:var(--amber)">+5k / -1k</div></div>
+            <div class="matrix-cell ${cellKey==='DD'?'hit':''}" style="${cellKey==='DD'?'background:#E2E8F0':''}"><div>${t('উভয়ে প্রতারণা', 'Both Cheat')}</div><div class="mono">0 / 0</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="round-strip" style="margin-bottom:14px;">
+            ${[1,2,3,4,5].map(r => {
+              const rec = I.hist[r-1];
+              return `<div class="round-cell" style="${rec?(rec.n?'background:#FEF3C7':rec.p==='C'&&rec.o==='C'?'background:#ECFDF5':'background:#F1F5F9'):'border-style:dashed;border-color:#CBD5E1;'}"><strong>R${r}</strong>${rec ? `<div>${rec.p}/${rec.o}</div>${rec.n ? `<div style="color:var(--amber);font-weight:800;">${t('ভুল!','Noise')}</div>` : ''}` : '<div>—</div>'}</div>`;
+            }).join('')}
+          </div>
+          ${!I.finished && !I.allDone ? `<div style="display:flex;gap:10px;"><button class="btn btn-blue" style="flex:1" id="ipdC" ${I.revealing?'disabled':''}>${t('সহযোগিতা (কয়েন দিন)', 'Cooperate (Put Coin)')}</button><button class="btn btn-red" style="flex:1" id="ipdD" ${I.revealing?'disabled':''}>${t('প্রতারণা (আটকান)', 'Cheat (Hold Back)')}</button></div>`
+          : !I.allDone ? `<button class="btn btn-yellow" id="ipdNext">${I.oppIdx<4 ? t('পরবর্তী চরিত্র →', 'Next Personality →') : t('সম্পন্ন করুন', 'Finish Arena')}</button>`
+          : `<p style="margin-bottom:12px;font-weight:700;">${t('৫টি স্বভাব ও ভুল বোঝাবুঝির পরীক্ষা সম্পন্ন!', 'All 5 personalities & noise completed!')}</p><button class="btn btn-yellow" data-nav="biz">${t('বিজনেস মডেলে যান →', 'Go to Business →')}</button>`}
+        </div>`;
+    }
+    return `
+      <div class="subtabs">${tabs.map(([id, l]) => `<button class="subtab ${state.psychTab===id?'active':''} ${state.completedPsych.has(id)?'done':''}" data-ptab="${id}">${l}</button>`).join('')}</div>
+      ${body}
+    `;
+  }
+
+  function renderBiz() {
+    const tabs = [
+      ['sub', t('০১. সাবস্ক্রিপশন (Churn)', '01. Subscription')],
+      ['freemium', t('০২. ফ্রিমিয়াম', '02. Freemium')],
+      ['margin', t('০৩. ভলিউম বনাম মান', '03. Volume vs Margin')],
+      ['war', t('০৪. প্রাইস ওয়ার ও নেটওয়ার্ক', '04. Price War & Network')]
+    ];
+    let body = '';
+    if (state.bizTab === 'sub') {
+      const S = state.sub;
+      body = `<div class="grid-2">
+        ${renderCharacter('tania', S.body, S.msgKey==='trap'?t('লুকানো শর্ত! আমি ছেড়ে দিচ্ছি!', 'Hidden lock-in fees?! I am canceling!'):S.msgKey==='good'?t('স্বচ্ছ নিয়ম ও দারুণ মান!', 'Great quality & 1-click cancel!'):t('নিয়মিত সাবস্ক্রিপশন চালিয়ে যাচ্ছি।', 'Evaluating your subscription value.'))}
+        <div class="card">
+          <h3>${t('সাবস্ক্রিপশন ও Churn', 'Subscription & Churn')} (Q${S.q}/4)</h3>
+          <p class="mono" style="margin:8px 0 14px;">${t('গ্রাহক:', 'Subs:')} <strong>${S.subs}</strong> · Churn: <strong style="color:${S.churn>15?'var(--red)':'var(--emerald)'}">${S.churn}%</strong> · ${t('লাভ:', 'Profit:')} <strong>${money(S.profit)}</strong></p>
+          ${!S.done ? `<div style="display:grid;gap:12px;margin-bottom:14px;">
+            <label style="font-size:0.84rem;font-weight:700;">${t('মাসিক ফি:', 'Price:')} <strong class="mono">${money(S.price)}</strong><input type="range" id="subP" min="250" max="1200" step="50" value="${S.price}"/></label>
+            <label style="font-size:0.84rem;font-weight:700;">${t('মান বাজেট:', 'Quality:')} <strong class="mono">${money(S.quality)}</strong><input type="range" id="subQ" min="1500" max="9000" step="500" value="${S.quality}"/></label>
+            <div style="display:flex;gap:8px;"><button class="btn ${S.easyCancel?'btn-primary':''}" id="subEasy">${t('সহজ বাতিল', '1-Click Cancel')}</button><button class="btn ${!S.easyCancel?'btn-primary':''}" id="subTrap">${t('জটিল শর্ত', 'Lock-in Friction')}</button></div>
+          </div><button class="btn btn-yellow" id="subRun">${t('ত্রৈমাসিক চালান', 'Run Quarter')}</button>`
+          : `<button class="btn btn-primary" data-btab="freemium">${t('পরবর্তী: ফ্রিমিয়াম →', 'Next: Freemium →')}</button>`}
+        </div>
+      </div>`;
+    } else if (state.bizTab === 'freemium') {
+      const F = state.freemium;
+      body = `<div class="grid-2">
+        ${renderCharacter('hasan', F.body, F.msgKey==='wall'?t('প্রতি ক্লিকে পে-ওয়াল বিরক্তিকর!', 'Too many aggressive paywalls!'):F.msgKey==='conv'?t('ফ্রি ভার্সনে ভরসা পেয়ে প্রো কিনলাম!', 'Free tier earned my trust—upgraded!'):t('ফ্রি ভার্সন পরখ করছি।', 'Testing the free tier first.'))}
+        <div class="card">
+          <h3>${t('ফ্রিমিয়াম মডেল', 'Freemium Model')} (Q${F.q}/4)</h3>
+          <p class="mono" style="margin:8px 0 14px;">${t('ফ্রি:', 'Free:')} <strong>${F.users}</strong> · ${t('রূপান্তর:', 'Conv:')} <strong>${F.conv}%</strong> · ${t('আয়:', 'Profit:')} <strong>${money(F.profit)}</strong></p>
+          ${!F.done ? `<div style="display:grid;gap:12px;margin-bottom:14px;">
+            <label style="font-size:0.84rem;font-weight:700;">${t('ফ্রি সুবিধা:', 'Free Tier:')} <strong class="mono">${F.freePct}%</strong><input type="range" id="frPct" min="20" max="95" step="5" value="${F.freePct}"/></label>
+            <label style="font-size:0.84rem;font-weight:700;">${t('প্রো দাম:', 'Pro Price:')} <strong class="mono">${money(F.proPrice)}</strong><input type="range" id="frPrice" min="300" max="1800" step="100" value="${F.proPrice}"/></label>
+            <div style="display:flex;gap:8px;"><button class="btn ${!F.aggressive?'btn-primary':''}" id="frTrust">${t('বিশ্বাস-ভিত্তিক', 'Trust-First')}</button><button class="btn ${F.aggressive?'btn-primary':''}" id="frWall">${t('আগ্রাসী পে-ওয়াল', 'Aggressive Wall')}</button></div>
+          </div><button class="btn btn-yellow" id="frRun">${t('ত্রৈমাসিক চালান', 'Run Quarter')}</button>`
+          : `<button class="btn btn-primary" data-btab="margin">${t('পরবর্তী: ভলিউম বনাম মান →', 'Next: Volume vs Margin →')}</button>`}
+        </div>
+      </div>`;
+    } else if (state.bizTab === 'margin') {
+      const M = state.margin;
+      body = `<div class="grid-2">
+        ${renderCharacter('farhana', M.body, M.msgKey==='bad'?t('দাম প্রিমিয়াম অথচ মানে ঘাটতি!', 'High price yet low quality?!'):M.msgKey==='good'?t('নিখুঁত মান! আরও ৩ জনকে রেফার করলাম।', 'Flawless! Referring 3 new clients.'):t('বাজার ও মান পর্যবেক্ষণ করছি।', 'Watching quality consistency.'))}
+        <div class="card">
+          <h3>${t('বেশি বিক্রি-কম লাভ বনাম উচ্চ মান', 'High-Volume vs. Exclusive')} (Q${M.q}/4)</h3>
+          <p class="mono" style="margin:8px 0 14px;">${t('আস্থা:', 'Trust:')} <strong>${M.trust}%</strong> · ${t('লাভ:', 'Profit:')} <strong>${money(M.profit)}</strong></p>
+          ${!M.done ? `<div style="display:grid;gap:12px;margin-bottom:14px;">
+            <div style="display:flex;gap:8px;"><button class="btn ${M.strat==='volume'?'btn-primary':''}" id="mVol">High-Volume Low-Margin</button><button class="btn ${M.strat==='exclusive'?'btn-primary':''}" id="mExc">High-Margin Exclusive</button></div>
+            <label style="font-size:0.84rem;font-weight:700;">${t('গুণগত মান বিনিয়োগ:', 'Quality Investment:')} <strong class="mono">${M.qual}%</strong><input type="range" id="mQual" min="25" max="95" step="5" value="${M.qual}"/></label>
+          </div><button class="btn btn-yellow" id="mRun">${t('ত্রৈমাসিক চালান', 'Run Quarter')}</button>`
+          : `<button class="btn btn-primary" data-btab="war">${t('পরবর্তী: প্রাইস ওয়ার →', 'Next: Price War →')}</button>`}
+        </div>
+      </div>`;
+    } else {
+      const W = state.war;
+      body = `<div class="grid-2">
+        ${renderCharacter('bikram', W.body, W.msgKey==='partner'?t('যৌথ রেফারেল নেটওয়ার্কে সুনাম ও আয় বাড়ছে!', 'Referral network compounding!'):W.msgKey==='war'?t('দামের যুদ্ধে দুজনেরই মার্জিন শেষ!', 'Price war crushed both margins!'):t('দাম কমাবেন নাকি পার্টনারশিপ করবেন?', 'Price war or Referral Partnership?'), `Network: ${W.mult}x`)}
+        <div class="card">
+          <h3>${t('প্রাইস ওয়ার ও নেটওয়ার্ক ইফেক্ট', 'Price War & Partnership Network')} (Q${W.q}/5)</h3>
+          <p class="mono" style="margin:8px 0 14px;">${t('আপনি:', 'You:')} <strong style="color:var(--emerald)">${money(W.myP)}</strong> · ${t('বিক্রম:', 'Rival:')} <strong>${money(W.rivalP)}</strong></p>
+          ${!W.done ? `<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-red" id="wCut">${t('দাম কমান', 'Cut Price')}</button><button class="btn" id="wFair">${t('ন্যায্য দাম', 'Fair Price')}</button><button class="btn btn-green" id="wPart">${t('পার্টনারশিপ', 'Partner Network')}</button></div>`
+          : `<button class="btn btn-yellow" data-nav="eco">${t('ইকোসিস্টেমে যান →', 'Go to Ecosystem →')}</button>`}
+        </div>
+      </div>`;
+    }
+    return `
+      <div class="subtabs">${tabs.map(([id, l]) => `<button class="subtab ${state.bizTab===id?'active':''} ${state.completedBiz.has(id)?'done':''}" data-btab="${id}">${l}</button>`).join('')}</div>
+      ${body}
+    `;
+  }
+
+  function renderEco() {
+    const E = state.eco;
+    const meta = {
+      copycat: [t('কপি-ক্যাট', 'Copycat'), '#60A5FA'],
+      copykitten: [t('ক্ষমাশীল', 'Copykitten'), '#F472B6'],
+      cheater: [t('প্রতারক', 'Cheater'), '#475569'],
+      cooperator: [t('সহজ-সরল', 'Cooperator'), '#34D399'],
+      grudger: [t('অভিমানী', 'Grudger'), '#FBBF24'],
+      detective: [t('ডিটেকটিভ', 'Detective'), '#2DD4BF']
+    };
+    const counts = countEco(E.agents);
+    return `
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+            <h3>${t('২৪ এজেন্টের ইকোসিস্টেম', '24-Agent Ecosystem')} (${t('প্রজন্ম', 'Gen')} ${E.gen})</h3>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-yellow" id="ecoPlay">${E.running ? t('থামান', 'Pause') : t('শুরু করুন', 'Play')}</button>
+              <button class="btn" id="ecoStep">+1</button>
+              <button class="btn" id="ecoReset">${t('রিসেট', 'Reset')}</button>
+            </div>
+          </div>
+          <svg viewBox="0 0 420 270" style="width:100%;background:var(--bg);border:2px solid var(--border);border-radius:12px;">
+            ${E.agents.map((a, i) => {
+              const ang = (i / 24) * Math.PI * 2 - Math.PI / 2;
+              const cx = 210 + Math.cos(ang) * 104, cy = 135 + Math.sin(ang) * 96;
+              return `<g>
+                <circle cx="${cx}" cy="${cy}" r="13.5" fill="${meta[a.strat][1]}" stroke="#18181B" stroke-width="2.2"></circle>
+                <circle cx="${cx-4}" cy="${cy-3}" r="1.7" fill="#18181B"></circle>
+                <circle cx="${cx+4}" cy="${cy-3}" r="1.7" fill="#18181B"></circle>
+                <path d="${a.strat==='cheater'?`M${cx-4} ${cy+5} L${cx+4} ${cy+3}`:`M${cx-4} ${cy+3} Q${cx} ${cy+7} ${cx+4} ${cy+3}`}" stroke="#18181B" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+              </g>`;
+            }).join('')}
+            <text x="210" y="139" text-anchor="middle" font-size="14" font-weight="800" fill="#18181B">Gen ${E.gen}</text>
+          </svg>
+          <svg viewBox="0 0 400 85" style="width:100%;height:82px;background:var(--bg);border:2px solid var(--border);border-radius:10px;margin-top:10px;">
+            ${Object.entries(meta).map(([k, [, col]]) => {
+              if (E.hist.length < 2) return '';
+              const pts = E.hist.map((h, i) => `${(i/Math.max(1, E.hist.length-1))*380+10},${76-(h[k]/24)*64}`).join(' ');
+              return `<polyline fill="none" stroke="${col}" stroke-width="3" points="${pts}"/>`;
+            }).join('')}
+          </svg>
+        </div>
+
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div class="eco-tabs">
+            <button class="eco-tab ${state.ecoTab==='pop'?'active':''}" data-etab="pop">${t('জনসংখ্যা', 'Population')}</button>
+            <button class="eco-tab ${state.ecoTab==='pay'?'active':''}" style="border-left:2px solid var(--ink);border-right:2px solid var(--ink);" data-etab="pay">${t('পুরস্কার', 'Payoffs')}</button>
+            <button class="eco-tab ${state.ecoTab==='rules'?'active':''}" data-etab="rules">${t('নিয়মাবলি', 'Rules')}</button>
+          </div>
+          <div style="padding:20px;display:grid;gap:14px;">
+            ${state.ecoTab==='pop' ? Object.entries(meta).map(([k, [name, col]]) => `
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:4px;">
+                  <span><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${col};border:1.5px solid var(--ink);margin-right:6px;"></span>${name}</span>
+                  <span class="mono">${counts[k]}/24</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill" style="width:${(counts[k]/24)*100}%;background:${col}"></div></div>
+              </div>
+            `).join('') : ''}
+
+            ${state.ecoTab==='pay' ? `
+              <label style="font-size:0.84rem;font-weight:700;">${t('সহযোগিতা পুরস্কার:', 'Coop Reward:')} <strong class="mono">+${E.coopPay}</strong><input type="range" id="eCoop" min="1" max="5" value="${E.coopPay}"/></label>
+              <label style="font-size:0.84rem;font-weight:700;">${t('প্রতারণার লোভ:', 'Temptation:')} <strong class="mono">+${E.cheatPay}</strong><input type="range" id="eCheat" min="2" max="7" value="${E.cheatPay}"/></label>
+            ` : ''}
+
+            ${state.ecoTab==='rules' ? `
+              <label style="font-size:0.84rem;font-weight:700;">${t('ভুল বোঝাবুঝির হার:', 'Miscommunication:')} <strong class="mono">${E.noise}%</strong><input type="range" id="eNoise" min="0" max="25" value="${E.noise}"/></label>
+              <label style="font-size:0.84rem;font-weight:700;">${t('ম্যাচ রাউন্ড:', 'Rounds/Match:')} <strong class="mono">${E.rounds}</strong><input type="range" id="eRounds" min="1" max="12" value="${E.rounds}"/></label>
+              <label style="font-size:0.84rem;font-weight:700;">${t('সুনাম স্মৃতি:', 'Reputation Memory:')} <strong class="mono">${E.mem}%</strong><input type="range" id="eMem" min="0" max="100" step="10" value="${E.mem}"/></label>
+            ` : ''}
+
+            <button class="btn btn-primary" data-nav="report">${t('চূড়ান্ত রিপোর্ট দেখুন →', 'View Final Report →')}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderReport() {
+    const sc = state.scores;
+    const avg = Math.round((sc.loss + sc.sunk + sc.bias + sc.herd + sc.anchor + sc.reciprocity) / 6);
+    const title = avg >= 75 && state.reputation >= 65 ? t('কৌশলী বিশ্বাস-নির্মাতা', 'Strategic Trust Builder') : avg >= 60 ? t('সতর্ক কৌশলবিদ', 'Sharp Strategist') : t('অভিজ্ঞতালব্ধ অভিযাত্রী', 'Evolving Strategist');
+    const rows = [
+      [t('ক্ষতির ভয় নিয়ন্ত্রণ', 'Loss Aversion'), sc.loss],
+      [t('ডুবন্ত মায়া ত্যাগ', 'Sunk Cost'), sc.sunk],
+      [t('সত্য যাচাই (Bias)', 'Bias Check'), sc.bias],
+      [t('ভিড়ের চাপে স্বকীয়তা', 'Herd Independence'), sc.herd],
+      [t('অ্যাঙ্কর প্রতিরোধ', 'Anchor Resistance'), sc.anchor],
+      [t('সহযোগিতা ও ক্ষমা', 'Reciprocity & Trust'), sc.reciprocity]
+    ];
+    return `
+      <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <div>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--muted);">${t('আপনার প্রোফাইল', 'Your Profile')}</div>
+            <h2 style="font-size:1.6rem;">${title}</h2>
+          </div>
+          <div class="mono" style="text-align:right;">
+            <div>${t('মূলধন:', 'Capital:')} <strong style="color:var(--emerald)">${money(state.capital)}</strong></div>
+            <div>${t('সুনাম:', 'Reputation:')} <strong>${state.reputation}/100</strong> · ${t('দক্ষতা:', 'Psych:')} <strong>${avg}/100</strong></div>
+          </div>
+        </div>
+        <div style="display:grid;gap:12px;">
+          ${rows.map(([l, v]) => `<div><div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:700;margin-bottom:4px;"><span>${l}</span><strong class="mono">${v}%</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${v}%;background:${v>=70?'var(--emerald)':'var(--yellow)'}"></div></div></div>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function bindDynamicEvents() {
+    document.querySelectorAll('[data-nav]').forEach(el => el.onclick = () => { sfx.click(); state.section = el.dataset.nav; render(); });
+    document.querySelectorAll('[data-ptab]').forEach(el => el.onclick = () => { sfx.click(); state.section = 'psych'; state.psychTab = el.dataset.ptab; render(); });
+    document.querySelectorAll('[data-btab]').forEach(el => el.onclick = () => { sfx.click(); state.section = 'biz'; state.bizTab = el.dataset.btab; render(); });
+    document.querySelectorAll('[data-etab]').forEach(el => el.onclick = () => { sfx.click(); state.ecoTab = el.dataset.etab; render(); });
+    document.querySelectorAll('[data-cue]').forEach(el => el.onclick = () => { sfx.click(); state.previewCue = el.dataset.cue; render(); });
+    document.querySelectorAll('[data-hero]').forEach(el => el.onclick = () => { sfx.click(); state.heroIdx = Number(el.dataset.hero); render(); });
+
+    const l1s = document.getElementById('l1s'), l1r = document.getElementById('l1r');
+    if (l1s) l1s.onclick = () => { state.loss.r1='safe'; state.loss.delta+=3000; state.loss.step=2; sfx.win(); render(); };
+    if (l1r) l1r.onclick = () => { state.loss.r1='risk'; const g=Math.random()<0.5?8000:0; state.loss.delta+=g; state.loss.step=2; g?sfx.win():sfx.warn(); render(); };
+    const l2s = document.getElementById('l2s'), l2r = document.getElementById('l2r');
+    if (l2s) l2s.onclick = () => { state.loss.r2='safe'; state.loss.delta+=3000; state.loss.step=3; sfx.win(); render(); };
+    if (l2r) l2r.onclick = () => { state.loss.r2='risk'; const g=Math.random()<0.5?8000:0; state.loss.delta+=g; state.loss.step=3; g?sfx.win():sfx.bad(); render(); };
+    const lRange = document.getElementById('lRange'), l3go = document.getElementById('l3go');
+    if (lRange) lRange.oninput = (e) => { state.loss.riskAlloc = Number(e.target.value); render(); };
+    if (l3go) l3go.onclick = () => {
+      const add = Math.round(((100 - state.loss.riskAlloc)/100)*1500 + (state.loss.riskAlloc/100)*10000*(Math.random()<0.55?0.45:-0.3));
+      state.loss.delta += add; state.capital += state.loss.delta;
+      state.scores.loss = state.loss.r1 === state.loss.r2 ? 88 : 52;
+      state.completedPsych.add('loss'); state.loss.step = 4; sfx.win(); render();
+    };
+
+    const sMore = document.getElementById('sMore'), sCut = document.getElementById('sCut');
+    if (sMore) sMore.onclick = () => {
+      sfx.bad(); state.sunk.added += 12000; state.sunk.sunk += 12000;
+      if (state.sunk.month >= 4) { state.capital -= state.sunk.added; state.scores.sunk = 28; state.completedPsych.add('sunk'); state.sunk.done = 'out'; }
+      else state.sunk.month++;
+      render();
+    };
+    if (sCut) sCut.onclick = () => {
+      sfx.win(); state.capital += (9000 - state.sunk.added);
+      state.scores.sunk = state.sunk.month === 1 ? 96 : 78;
+      state.completedPsych.add('sunk'); state.sunk.done = 'pivot'; render();
+    };
+
+    const bH = document.getElementById('bH'), bR = document.getElementById('bR');
+    if (bH) bH.onclick = () => { sfx.click(); state.bias.hunch='honest'; render(); };
+    if (bR) bR.onclick = () => { sfx.click(); state.bias.hunch='risky'; render(); };
+    document.querySelectorAll('[data-clue]').forEach(el => el.onclick = () => {
+      const id = el.dataset.clue;
+      if (state.bias.opened.includes(id) || state.bias.opened.length >= 3) return;
+      state.bias.opened.push(id);
+      const isRisky = ['c2','c4','c6'].includes(id);
+      state.bias.cue = id === 'c2' ? 'avert_eyes' : id === 'c4' ? 'scratch_head' : id === 'c6' ? 'rub_hands' : 'warm_smile';
+      isRisky ? sfx.warn() : sfx.click();
+      render();
+    });
+    const bSign = document.getElementById('bSign'), bRej = document.getElementById('bRej');
+    if (bSign) bSign.onclick = () => { sfx.bad(); state.capital -= 8000; state.scores.bias = 42; state.completedPsych.add('bias'); state.bias.final = 'sign'; render(); };
+    if (bRej) bRej.onclick = () => { sfx.win(); state.capital += 5000; state.reputation = Math.min(100, state.reputation+4); state.scores.bias = 92; state.completedPsych.add('bias'); state.bias.final = 'reject'; render(); };
+
+    const hAudit = document.getElementById('hAudit'), hJoin = document.getElementById('hJoin'), hRes = document.getElementById('hRes');
+    if (hAudit) hAudit.onclick = () => { sfx.warn(); state.herd.audited = true; render(); };
+    if (hJoin) hJoin.onclick = () => { sfx.bad(); state.capital -= 9500; state.scores.herd = 25; state.completedPsych.add('herd'); state.herd.decision = 'join'; render(); };
+    if (hRes) hRes.onclick = () => { sfx.win(); state.capital += 6000; state.reputation = Math.min(100, state.reputation+5); state.scores.herd = 94; state.completedPsych.add('herd'); state.herd.decision = 'resist'; render(); };
+
+    const aRange = document.getElementById('aRange'), aLock = document.getElementById('aLock'), afA = document.getElementById('afA'), afB = document.getElementById('afB');
+    if (aRange) aRange.oninput = (e) => { state.anchor.offer = Number(e.target.value); render(); };
+    if (aLock) aLock.onclick = () => { sfx.click(); state.anchor.agreed = state.anchor.offer < 40000 ? 58000 : state.anchor.offer; state.anchor.phase = 'frame'; render(); };
+    [afA, afB].forEach((b) => { if (b) b.onclick = () => {
+      const saved = Math.max(-5000, 65000 - state.anchor.agreed);
+      state.capital += saved;
+      state.scores.anchor = state.anchor.agreed <= 52000 ? 94 : 62;
+      state.completedPsych.add('anchor'); state.anchor.phase = 'done';
+      saved > 0 ? sfx.win() : sfx.warn(); render();
+    }; });
+
+    const ipdC = document.getElementById('ipdC'), ipdD = document.getElementById('ipdD'), ipdNext = document.getElementById('ipdNext');
+    function runIpd(intent) {
+      const I = state.ipd; if (I.revealing || I.finished) return;
+      I.revealing = true; sfx.click(); render();
+      const opps = ['ayan', 'mira', 'sabbir', 'raihan', 'tania'];
+      const opp = opps[I.oppIdx];
+      const r = I.hist.length;
+      const miscomm = (r + 1) === 3 && intent === 'C';
+      const actual = miscomm ? 'D' : intent;
+      let oMove = 'C';
+      if (opp === 'sabbir') oMove = 'D';
+      else if (opp === 'ayan') oMove = r === 0 ? 'C' : I.hist[r-1].p;
+      else if (opp === 'mira') oMove = r < 2 ? 'C' : (I.hist[r-1].p === 'D' && I.hist[r-2].p === 'D' ? 'D' : 'C');
+      else if (opp === 'raihan') oMove = I.grudge ? 'D' : 'C';
+      else { const pr = ['C','D','C','C']; oMove = r < 4 ? pr[r] : (I.hist.slice(0,4).some(x=>x.p==='D') ? I.hist[r-1].p : 'D'); }
+
+      setTimeout(() => {
+        if (actual === 'D' && opp === 'raihan') I.grudge = true;
+        let pg = 0, og = 0;
+        if (actual === 'C' && oMove === 'C') { pg = 3000; og = 3000; I.body='warm_smile'; I.msgKey=miscomm?'noise':'cc'; sfx.win(); }
+        else if (actual === 'D' && oMove === 'C') { pg = 5000; og = -1000; I.body=miscomm?'shocked':'furrow_brow'; I.msgKey=miscomm?'noise':'dc'; sfx.bad(); }
+        else if (actual === 'C' && oMove === 'D') { pg = -1000; og = 5000; I.body='rub_hands'; I.msgKey='cd'; sfx.bad(); }
+        else { I.body='guarded'; I.msgKey=miscomm?'noise':'dd'; sfx.warn(); }
+        const rec = { p: actual, o: oMove, n: miscomm, pg };
+        I.hist.push(rec);
+        I.lastMove = rec;
+        I.pTot += pg; I.oTot += og; I.net += pg; I.rounds++; if (intent==='C') I.coop++;
+        I.revealing = false; if (I.hist.length >= 5) I.finished = true;
+        render();
+      }, 420);
+    }
+    if (ipdC) ipdC.onclick = () => runIpd('C');
+    if (ipdD) ipdD.onclick = () => runIpd('D');
+    if (ipdNext) ipdNext.onclick = () => {
+      sfx.click(); const I = state.ipd;
+      if (I.oppIdx < 4) { I.oppIdx++; I.hist=[]; I.lastMove=null; I.pTot=0; I.oTot=0; I.grudge=false; I.finished=false; I.body='calm'; I.msgKey='start'; }
+      else {
+        const rate = I.coop / Math.max(1, I.rounds);
+        state.capital += Math.round(I.net * 0.25);
+        state.reputation = Math.max(0, Math.min(100, state.reputation + (rate >= 0.6 ? 8 : -5)));
+        state.scores.reciprocity = Math.round(45 + rate * 50);
+        state.completedPsych.add('ipd'); I.allDone = true;
+      }
+      render();
+    };
+
+    const subP = document.getElementById('subP'), subQ = document.getElementById('subQ'), subEasy = document.getElementById('subEasy'), subTrap = document.getElementById('subTrap'), subRun = document.getElementById('subRun');
+    if (subP) subP.oninput = (e) => { state.sub.price = Number(e.target.value); render(); };
+    if (subQ) subQ.oninput = (e) => { state.sub.quality = Number(e.target.value); render(); };
+    if (subEasy) subEasy.onclick = () => { state.sub.easyCancel = true; render(); };
+    if (subTrap) subTrap.onclick = () => { state.sub.easyCancel = false; render(); };
+    if (subRun) subRun.onclick = () => {
+      const S = state.sub;
+      const val = S.quality/100 - S.price/25;
+      S.churn = Math.max(2, Math.min(48, Math.round(14 - val*0.45 - (S.easyCancel?8:-16)*0.6)));
+      S.subs = Math.max(15, Math.round(S.subs*(1 - S.churn/100)) + (S.easyCancel?28:10));
+      S.profit += Math.round(S.subs * S.price * 0.22 - S.quality);
+      S.body = !S.easyCancel ? 'furrow_brow' : S.churn<=9 ? 'warm_smile' : 'calm';
+      S.msgKey = !S.easyCancel ? 'trap' : S.churn<=9 ? 'good' : 'start';
+      !S.easyCancel ? sfx.bad() : sfx.win();
+      if (S.q >= 4) { S.done = true; state.capital += Math.round(S.profit*0.35); state.completedBiz.add('sub'); } else S.q++;
+      render();
+    };
+
+    const frPct = document.getElementById('frPct'), frPrice = document.getElementById('frPrice'), frTrust = document.getElementById('frTrust'), frWall = document.getElementById('frWall'), frRun = document.getElementById('frRun');
+    if (frPct) frPct.oninput = (e) => { state.freemium.freePct = Number(e.target.value); render(); };
+    if (frPrice) frPrice.oninput = (e) => { state.freemium.proPrice = Number(e.target.value); render(); };
+    if (frTrust) frTrust.onclick = () => { state.freemium.aggressive = false; render(); };
+    if (frWall) frWall.onclick = () => { state.freemium.aggressive = true; render(); };
+    if (frRun) frRun.onclick = () => {
+      const F = state.freemium;
+      F.users = Math.max(200, Math.round(F.users*(F.aggressive?0.86:1.24) + F.freePct*4));
+      F.conv = Number(Math.max(1, Math.min(12, (F.aggressive?1.8:5.2) * (F.proPrice>1200?0.6:1))).toFixed(1));
+      F.profit += Math.round((F.users*F.conv/100)*F.proPrice*0.35 - F.users*4.5);
+      F.body = F.aggressive ? 'fidget_fingers' : 'confident'; F.msgKey = F.aggressive ? 'wall' : 'conv';
+      F.aggressive ? sfx.bad() : sfx.win();
+      if (F.q >= 4) { F.done = true; state.capital += Math.round(F.profit*0.35); state.completedBiz.add('freemium'); } else F.q++;
+      render();
+    };
+
+    const mVol = document.getElementById('mVol'), mExc = document.getElementById('mExc'), mQual = document.getElementById('mQual'), mRun = document.getElementById('mRun');
+    if (mVol) mVol.onclick = () => { state.margin.strat = 'volume'; render(); };
+    if (mExc) mExc.onclick = () => { state.margin.strat = 'exclusive'; render(); };
+    if (mQual) mQual.oninput = (e) => { state.margin.qual = Number(e.target.value); render(); };
+    if (mRun) mRun.onclick = () => {
+      const M = state.margin;
+      const qp = M.strat==='volume' ? (400*(M.q===2?12:24) - M.qual*45) : ((M.qual>=65?85:40)*140 - M.qual*60);
+      M.profit += Math.round(qp); M.trust = Math.max(20, Math.min(100, M.trust + (M.qual>=65?6:-10)));
+      M.body = M.qual<60 && M.strat==='exclusive' ? 'guarded' : 'warm_smile';
+      M.msgKey = M.qual<60 && M.strat==='exclusive' ? 'bad' : 'good';
+      M.qual>=65 ? sfx.win() : sfx.bad();
+      if (M.q >= 4) { M.done = true; state.capital += Math.round(M.profit*0.45); state.completedBiz.add('margin'); } else M.q++;
+      render();
+    };
+
+    const wCut = document.getElementById('wCut'), wFair = document.getElementById('wFair'), wPart = document.getElementById('wPart');
+    function playWar(mv) {
+      const W = state.war;
+      const rv = W.q===1 ? 'fair' : W.lastMove==='cut' ? 'cut' : W.lastMove==='partner' ? 'partner' : 'fair';
+      let g = 3000, rg = 3000;
+      if (mv==='cut' && rv!=='cut') { g=5500; rg=500; W.mult=Math.max(0.75,W.mult-0.15); W.body='furrow_brow'; W.msgKey='war'; sfx.bad(); }
+      else if (mv==='cut' && rv==='cut') { g=900; rg=900; W.body='guarded'; W.msgKey='war'; sfx.bad(); }
+      else if (mv==='partner' && rv==='partner') { g=Math.round(4800*W.mult); rg=g; W.mult=Number((W.mult+0.25).toFixed(2)); W.body='warm_smile'; W.msgKey='partner'; sfx.win(); }
+      else { g=Math.round(3200*W.mult); rg=g; W.body='confident'; W.msgKey='start'; sfx.win(); }
+      W.myP += g; W.rivalP += rg; W.lastMove = mv;
+      if (W.q >= 5) { W.done = true; state.capital += Math.round(W.myP*0.35); state.completedBiz.add('war'); } else W.q++;
+      render();
+    }
+    if (wCut) wCut.onclick = () => playWar('cut');
+    if (wFair) wFair.onclick = () => playWar('fair');
+    if (wPart) wPart.onclick = () => playWar('partner');
+
+    const ecoPlay = document.getElementById('ecoPlay'), ecoStep = document.getElementById('ecoStep'), ecoReset = document.getElementById('ecoReset');
+    if (ecoPlay) ecoPlay.onclick = () => {
+      sfx.click(); state.eco.running = !state.eco.running;
+      if (state.eco.running) state.eco.timer = setInterval(stepEco, 650);
+      else clearInterval(state.eco.timer);
+      render();
+    };
+    if (ecoStep) ecoStep.onclick = () => { sfx.click(); stepEco(); };
+    if (ecoReset) ecoReset.onclick = () => { sfx.click(); state.eco.running = false; clearInterval(state.eco.timer); initEcoAgents(); render(); };
+    [['eNoise','noise'],['eRounds','rounds'],['eCoop','coopPay'],['eCheat','cheatPay'],['eMem','mem']].forEach(([elId, key]) => {
+      const el = document.getElementById(elId);
+      if (el) el.oninput = (e) => { state.eco[key] = Number(e.target.value); render(); };
+    });
+  }
+
+  document.getElementById('brandBtn').onclick = () => { sfx.click(); state.section = 'home'; render(); };
+  document.getElementById('btnBn').onclick = () => { sfx.click(); state.lang = 'bn'; render(); };
+  document.getElementById('btnEn').onclick = () => { sfx.click(); state.lang = 'en'; render(); };
+  document.getElementById('muteBtn').onclick = () => { state.muted = !state.muted; sfx.click(); render(); };
+  document.getElementById('resetBtn').onclick = () => {
+    sfx.click();
+    clearInterval(state.eco.timer);
+    Object.assign(state, {
+      section:'home', capital:50000, reputation:62, heroIdx:0, ecoTab:'pop', completedPsych:new Set(), completedBiz:new Set(),
+      scores:{loss:50,sunk:50,bias:50,herd:50,anchor:50,reciprocity:50},
+      loss:{step:1,r1:null,r2:null,riskAlloc:40,delta:0},
+      sunk:{month:1,sunk:50000,added:0,done:null},
+      bias:{hunch:null,opened:[],cue:'calm',final:null},
+      herd:{ratio:34,audited:false,decision:null},
+      anchor:{offer:85000,phase:'neg',agreed:null,frame:null},
+      ipd:{oppIdx:0,hist:[],pTot:0,oTot:0,grudge:false,revealing:false,finished:false,allDone:false,body:'calm',msgKey:'start',lastMove:null,coop:0,rounds:0,net:0},
+      sub:{q:1,price:500,quality:4500,easyCancel:true,subs:120,churn:6,profit:0,done:false,body:'calm',msgKey:'start'},
+      freemium:{q:1,freePct:60,proPrice:800,aggressive:false,users:800,conv:4.5,profit:0,done:false,body:'calm',msgKey:'start'},
+      margin:{q:1,strat:'exclusive',qual:75,profit:0,trust:70,done:false,body:'confident',msgKey:'start'},
+      war:{q:1,myP:0,rivalP:0,mult:1.0,lastMove:null,hist:[],done:false,body:'calm',msgKey:'start'}
+    });
+    initEcoAgents(); render();
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

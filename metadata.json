@@ -1,0 +1,6 @@
+{
+  "name": "বিশ্বাসের বিবর্তন — সাইকোলজি ও গেম থিওরি",
+  "description": "The Evolution of Trust ও গেম থিওরির ওপর ভিত্তি করে তৈরি বাস্তবসম্মত মনস্তাত্ত্বিক ও বিজনেস-ভিত্তিক বাংলা ইন্টার‌্যাক্টিভ ওয়েব গেম।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

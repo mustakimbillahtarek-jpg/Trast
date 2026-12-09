@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Noto Serif Bengali', 'SolaimanLipi', 'Georgia', serif;
+    --font-sans: 'Noto Sans Bengali', 'Hind Siliguri', 'Kalpurush', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F4F5F7;
+    color: #0F172A;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom Range Slider */
+input[type='range'].game-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #CBD5E1;
+  outline: none;
+}
+
+input[type='range'].game-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0F172A;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type='range'].game-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type='range'].game-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0F172A;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+}
+
+/* Expressive Character Micro-Animations */
+@keyframes breathe {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  50% { transform: translateY(-2px) scaleY(1.008); }
+}
+
+@keyframes blinkEye {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.08); }
+}
+
+@keyframes scratchHeadMotion {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  25% { transform: translate(-2px, -4px) rotate(-3deg); }
+  50% { transform: translate(1px, -1px) rotate(2deg); }
+  75% { transform: translate(-2px, -3px) rotate(-2deg); }
+}
+
+@keyframes rubHandsMotion {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  33% { transform: translate(4px, -2px) rotate(3deg); }
+  66% { transform: translate(-4px, 2px) rotate(-3deg); }
+}
+
+@keyframes fidgetMotion {
+  0%, 100% { transform: translateY(0px); }
+  20% { transform: translateY(-2.5px); }
+  40% { transform: translateY(1px); }
+  60% { transform: translateY(-1.5px); }
+  80% { transform: translateY(0.5px); }
+}
+
+.anim-breathe {
+  animation: breathe 4.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.anim-blink {
+  animation: blinkEye 4.6s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.anim-scratch {
+  animation: scratchHeadMotion 1.1s ease-in-out infinite;
+  transform-origin: 185px 175px;
+}
+
+.anim-rub {
+  animation: rubHandsMotion 0.9s ease-in-out infinite;
+  transform-origin: 140px 215px;
+}
+
+.anim-fidget {
+  animation: fidgetMotion 0.75s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-breathe,
+  .anim-blink,
+  .anim-scratch,
+  .anim-rub,
+  .anim-fidget {
+    animation: none !important;
+  }
+}
